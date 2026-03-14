@@ -1,0 +1,32 @@
+#!/bin/bash
+# ── asus-profile.sh ───────────────────────────────────────  
+# Description: Display current ASUS power profile with color
+# Usage: Called by Waybar `custom/asus-profile`
+# Dependencies: asusctl, awk
+# ──────────────────────────────────────────────────────────  
+
+#profile=$(asusctl profile get | awk '/Active profile/ {print $NF}')
+
+profile=$(asusctl profile get | awk -F': ' '{print $2}' | xargs)
+
+case "$profile" in
+  Performance)
+    text="RAZGON"
+    fg="#bf616a"
+    ;;
+  Balanced)
+    text="STABILIZATION"
+    fg="#fab387"
+    ;;
+  Quiet)
+    text="REACTOR SLEEP"
+    fg="#56b6c2"
+    ;;
+  *)
+    text="ASUS ??"
+    fg="#ffffff"
+    ;;
+esac
+
+echo "<span foreground='$fg'>$text</span>"
+

@@ -1,0 +1,32 @@
+2026-03-05 13:35:21.810 [info] [main] Log level: Info
+2026-03-05 13:35:21.810 [info] [main] Validating found git in: "git"
+2026-03-05 13:35:21.810 [info] [main] Using git "2.53.0" from "git"
+2026-03-05 13:35:21.810 [info] [Model][doInitialScan] Initial repository scan started
+2026-03-05 13:35:21.810 [info] > git rev-parse --show-toplevel [21ms]
+2026-03-05 13:35:21.810 [info] > git rev-parse --git-dir --git-common-dir --show-superproject-working-tree [6ms]
+2026-03-05 13:35:21.810 [info] [Model][openRepository] Opened repository (path): /home/arsalan/dionysus
+2026-03-05 13:35:21.810 [info] [Model][openRepository] Opened repository (real path): /home/arsalan/dionysus
+2026-03-05 13:35:21.810 [info] [Model][openRepository] Opened repository (kind): repository
+2026-03-05 13:35:21.810 [info] [Model][doInitialScan] Initial repository scan completed - repositories (1), closed repositories (0), parent repositories (0), unsafe repositories (0)
+2026-03-05 13:35:21.812 [info] > git config --get commit.template [16ms]
+2026-03-05 13:35:21.825 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) refs/heads/dionysus refs/remotes/dionysus [4ms]
+2026-03-05 13:35:21.833 [warning] [Git][revParse] Unable to read file: ENOENT: no such file or directory, open '/home/arsalan/dionysus/.git/refs/remotes/origin/dionysus'
+2026-03-05 13:35:21.834 [info] > git rev-parse refs/remotes/origin/dionysus [2ms]
+2026-03-05 13:35:21.862 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [12ms]
+2026-03-05 13:35:21.928 [info] > git status -z -uall [87ms]
+2026-03-05 13:35:21.986 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) refs/heads/dionysus refs/remotes/dionysus [14ms]
+2026-03-05 13:35:22.003 [info] > git config --get --local branch.dionysus.vscode-merge-base [8ms]
+2026-03-05 13:35:22.014 [info] > git config --get commit.template [28ms]
+2026-03-05 13:35:22.017 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) refs/heads/origin/dionysus refs/remotes/origin/dionysus [3ms]
+2026-03-05 13:35:22.041 [info] > git merge-base refs/heads/dionysus refs/remotes/origin/dionysus [14ms]
+2026-03-05 13:35:22.052 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) refs/heads/dionysus refs/remotes/dionysus [13ms]
+2026-03-05 13:35:22.062 [warning] [Git][revParse] Unable to read file: ENOENT: no such file or directory, open '/home/arsalan/dionysus/.git/refs/remotes/origin/dionysus'
+2026-03-05 13:35:22.063 [info] > git diff --raw --numstat --diff-filter=ADMR -z --find-renames=50% 1a5bdf4024693d462d6f6b0126095a2de39298ee...refs/remotes/origin/dionysus -- [12ms]
+2026-03-05 13:35:22.065 [info] > git rev-parse refs/remotes/origin/dionysus [3ms]
+2026-03-05 13:35:22.086 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [5ms]
+2026-03-05 13:35:22.140 [info] > git check-ignore -v -z --stdin [4ms]
+2026-03-05 13:35:22.180 [info] > git status -z -uall [107ms]
+2026-03-05 13:35:22.231 [info] > git show --textconv :dotfiles/firefox/README.md [13ms]
+2026-03-05 13:35:22.236 [info] > git ls-files --stage -- dotfiles/firefox/README.md [6ms]
+2026-03-05 13:35:22.248 [info] > git cat-file -s 520ef64e587cf93f57e5ea02bdd84c2ffd7e140b [4ms]
+2026-03-05 13:35:22.318 [info] > git check-ignore -v -z --stdin [2ms]

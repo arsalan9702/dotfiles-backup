@@ -1,0 +1,218 @@
+/* ── Rofi Theme ──────────────────────────────
+   °˖* ૮(  • ᴗ ｡)っ🍸  pewdiepie/archdaemon/dionysh
+   shhheersh
+   Vers 1.0
+   Description: Custom styling for Rofi launcher 
+   ─────────────────────────────────────────── */
+
+/* Global defaults */
+* {
+  font: "JetBrainsMono Nerd Font 11";
+  background: transparent;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+  foreground: #fab387;  /* Set default text color to orange */
+  text-color: #fab387;
+}
+
+/* ── Window ──────────────────────────────── */
+window {
+  width: 600px;
+  height: 500px;  /* Reduced from 625px */
+  location: center;
+  border: 2px;
+  border-radius: 3px;
+  border-color: #61afef;
+  background-color: transparent;
+  background: transparent;
+  padding: 0;
+}
+
+/* ── Main box ────────────────────────────── */
+mainbox {
+  orientation: vertical;
+  spacing: 0;
+  padding: 10px;
+  background-color: transparent;
+  background: transparent;
+  children: [ "inputbar", "listview" ];
+}
+
+/* ── Input & Prompt ──────────────────────── */
+inputbar {
+  orientation: horizontal;
+  spacing: 0;
+  padding: 0;
+  background-color: #292e36;
+  background: #292e36;
+  border-radius: 3px 3px 0 0;
+  children: [ "prompt", "entry" ];
+  margin: 0 0 10px 0;
+}
+
+prompt {
+  enabled: false;
+  background-color: transparent;
+  background: transparent;
+  foreground: #fab387;  /* Orange */
+  text-color: #fab387;
+  padding: 8px 10px;
+}
+
+entry {
+  padding: 8px;
+  expand: true;
+  font: "JetBrainsMono Nerd Font 12";
+  foreground: #fab387;  /* Orange */
+  text-color: #fab387;
+  background-color: transparent;
+  background: transparent;
+}
+
+/* ── Listview ────────────────────────────── */
+listview {
+  lines: 6;  /* Reduced from 8 to match smaller height */
+  background-color: rgba(46, 52, 64, 0.8);
+  background: rgba(46, 52, 64, 0.8);
+  border-radius: 0 0 3px 3px;
+  padding: 5px;
+  spacing: 2px;
+  scrollbar: false;
+  layout: vertical;
+  fixed-height: true;
+  dynamic: true;
+}
+
+/* ── Elements ────────────────────────────── */
+element {
+  padding: 8px;
+  spacing: 6px;
+  border-radius: 3px;
+  background-color: transparent;
+  background: transparent;
+  orientation: horizontal;
+  foreground: #fab387;  /* Orange */
+  text-color: #fab387;
+}
+
+element normal.normal {
+  background-color: transparent;
+  background: transparent;
+  foreground: #fab387;  /* Orange */
+  text-color: #fab387;
+}
+
+element selected.normal {
+  background-color: #191919;
+  background: #191919;
+  foreground: #e5c07b;  /* Keep the yellow/amber for selected items */
+  text-color: #e5c07b;
+  border-radius: 3px;
+}
+
+element-icon {
+  size: 20px;
+  padding: 0;
+  margin: 0 10px 0 0;
+}
+
+element-text {
+  padding: 6px 8px;
+  spacing: 2px;
+  foreground: inherit;
+  text-color: inherit;
+}
+
+/* ── Additional tweaks ───────────────────── */
+button {
+  padding: 5px;
+  foreground: #fab387;  /* Orange */
+  text-color: #fab387;
+}
+
+scrollbar {
+  handle-width: 0;
+  handle-color: transparent;
+  background-color: transparent;
+}
+
+
+
+
+/*
+TO CHANGE COLORS:
+
+
+1. BACKGROUND
+
+/* Main window background - transparent in your theme (handled by Hyprland) */
+window {
+  background-color: transparent;  /* Change if you want solid background */
+  background: transparent;
+}
+
+/* Input bar background */
+inputbar {
+  background-color: #292e36;  /* ← Change this for input field background */
+  background: #292e36;
+}
+
+/* Listview background (the main menu area) */
+listview {
+  background-color: rgba(46, 52, 64, 0.8);  /* ← Change this for menu background */
+  background: rgba(46, 52, 64, 0.8);  /* The 0.8 is opacity (80%) */
+}
+
+/* Selected item background */
+element selected.normal {
+  background-color: #191919;  /* ← Change this for highlight color */
+  background: #191919;
+}
+
+
+
+2. TEXTS
+
+/* Global default text color - changes ALL text unless overridden */
+* {
+  foreground: #fab387;  /* ← Change this for main text color */
+  text-color: #fab387;
+}
+
+/* Input text color */
+entry {
+  foreground: #fab387;  /* ← Change this for typing area */
+  text-color: #fab387;
+}
+
+/* Prompt text (if enabled) */
+prompt {
+  foreground: #fab387;  /* ← Change this for prompt text */
+  text-color: #fab387;
+}
+
+/* Selected item text color */
+element selected.normal {
+  foreground: #e5c07b;  /* ← Change this for highlighted item text */
+  text-color: #e5c07b;
+}
+
+/* Border color (the blue outline) */
+window {
+  border-color: #61afef;  /* ← Change this for accent color */
+}
+
+
+For a darker theme: Change #292e36 to #1a1a1a
+
+For purple text: Change #fab387 to #cba6f7
+
+For green highlight: Change #191919 to #2e3a2e
+
+More opaque background: Change 0.8 to 0.95
+
+*/

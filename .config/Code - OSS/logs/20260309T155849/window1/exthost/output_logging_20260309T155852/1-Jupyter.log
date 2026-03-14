@@ -1,0 +1,33 @@
+Code - OSS (1.109.5, undefined, desktop)
+Jupyter Extension Version: 2025.9.1.
+Python Extension Version: 2026.2.0.
+Python Environment Extension Version: 1.20.1.
+Pylance Extension not installed.
+Platform: linux (x64).
+Home = /home/arsalan
+Temp Storage folder ~/.config/Code - OSS/User/globalStorage/ms-toolsai.jupyter/version-2025.9.1
+No workspace folder opened.
+15:58:53.597 [error] Error in activating extension, failed in Xy [Error: Extension 'ms-toolsai.jupyter' CANNOT use API proposal: notebookKernelSource.
+Its package.json#enabledApiProposals-property declares:  but NOT notebookKernelSource.
+ The missing proposal MUST be added and you must start in extension development mode or use the following command line switch: --enable-proposed-api ms-toolsai.jupyter
+	at T (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:110:34370)
+	at Object.createNotebookControllerDetectionTask (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:213:128303)
+	at i (~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:304:6948)
+	at Xy.startRefreshWithPython (~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:304:7171)
+	at Xy.activate (~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:304:5395)
+	at ~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:385:27934
+	at Array.map (<anonymous>)
+	at HI.activate (~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:385:27920)
+	at RX (~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:448:2142)
+	at async pge (~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:450:454)]
+15:58:53.609 [error] Error in activating extension, failed in Lb [Error: Extension 'ms-toolsai.jupyter' CANNOT use API proposal: notebookKernelSource.
+Its package.json#enabledApiProposals-property declares:  but NOT notebookKernelSource.
+ The missing proposal MUST be added and you must start in extension development mode or use the following command line switch: --enable-proposed-api ms-toolsai.jupyter
+	at T (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:110:34370)
+	at Object.registerKernelSourceActionProvider (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:213:128425)
+	at Lb.activate (~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:309:121439)
+	at ~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:385:27934
+	at Array.map (<anonymous>)
+	at HI.activate (~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:385:27920)
+	at RX (~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:448:2142)
+	at async pge (~/.vscode-oss/extensions/ms-toolsai.jupyter-2025.9.1-universal/dist/extension.node.js:450:454)]

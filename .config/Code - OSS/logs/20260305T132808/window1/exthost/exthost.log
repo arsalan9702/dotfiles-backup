@@ -1,0 +1,5 @@
+2026-03-05 13:28:11.480 [info] Extension host with pid 12443 started
+2026-03-05 13:28:11.690 [info] ExtensionService#_doActivateExtension vscode.github-authentication, startup: false, activationEvent: 'onAuthenticationRequest:github'
+2026-03-05 13:28:11.742 [info] ExtensionService#_doActivateExtension vscode.emmet, startup: false, activationEvent: 'onLanguage'
+2026-03-05 13:28:11.837 [info] Extension host terminating: renderer closed the MessagePort
+2026-03-05 13:28:11.839 [info] Extension host with pid 12443 exiting with code 0

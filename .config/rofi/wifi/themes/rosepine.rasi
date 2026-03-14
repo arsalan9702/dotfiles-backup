@@ -1,0 +1,82 @@
+@theme "/dev/null"
+
+* {
+    bg: #191724;
+    fg: #c4a7e7;
+    al: #9ccfd8;
+    selected: #ebbcba; 
+    border-radius: 4px;
+    background-color: @bg;
+    font: "JetBrainsMono Nerd Font 12";  /* Reduced from 18 to 12 */
+}
+
+window {
+    location: northeast;
+    width: 350px;
+    height: 400px;
+    anchor: northeast;
+    padding: 5px;
+    children: [ box ];
+}
+
+box {
+    orientation: vertical;
+    children: [ entry, listview ];
+    spacing: 5px;  /* Reduced spacing */
+}
+
+entry {
+    padding: 6px;  /* Reduced padding */
+    placeholder: "Search WiFi...";
+    placeholder-color: @al;
+    expand: false;
+    border-color: @al;
+    border: 0 0 1px 0;  /* Thinner border */
+    text-color: @al;
+    border-radius: @border-radius;
+    background-color: rgba(0,0,0,0.2);
+    font: "JetBrainsMono Nerd Font 12";  /* Match the font */
+}
+
+element {
+    text-color: @fg;
+    padding: 4px 8px;  /* Smaller padding: top/bottom 4px, left/right 8px */
+    border-radius: @border-radius;
+    font: "JetBrainsMono Nerd Font 12";  /* Match the font */
+}
+
+element selected {
+    text-color: @selected;
+    background-color: rgba(235, 188, 186, 0.1);
+    text-decoration: underline;
+}
+
+element-text, element-icon {
+    background-color: inherit;
+    text-color: inherit;
+    padding: 2px 4px;  /* Add small padding inside elements */
+}
+
+element-icon {
+    size: 1.2em;  /* Scale icon with text */
+}
+
+listview {
+    fixed-height: false;
+    padding: 4px;
+    scrollbar: true;
+    scrollbar-width: 4px;
+    lines: 8;
+    spacing: 2px;  /* Space between list items */
+}
+
+listview, element, element selected, element-text, element-icon {
+    cursor: pointer;
+}
+
+/* Add some visual separation */
+scrollbar {
+    width: 4px;
+    background-color: rgba(255,255,255,0.1);
+    handle-color: @al;
+}

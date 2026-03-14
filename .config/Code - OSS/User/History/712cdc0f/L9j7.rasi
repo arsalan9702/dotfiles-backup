@@ -1,0 +1,145 @@
+/* ── Rofi Theme ──────────────────────────────
+   °˖* ૮(  • ᴗ ｡)っ🍸  pewdiepie/archdaemon/dionysh
+   shhheersh
+   Vers 1.0
+   Description: Custom styling for Rofi launcher 
+   ─────────────────────────────────────────── */
+
+/* Global defaults */
+* {
+  font: "JetBrainsMono Nerd Font 11";
+  background: transparent;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+}
+
+/* ── Window ──────────────────────────────── */
+window {
+  width: 750px;
+  height: 625px;
+  location: center;
+  border: 2px;
+  border-radius: 3px;
+  border-color: #61afef;
+  background-color: transparent;
+  background: transparent;
+  padding: 0;
+}
+
+/* ── Main box ────────────────────────────── */
+mainbox {
+  orientation: horizontal;
+  spacing: 0;
+  padding: 0;
+  background-color: transparent;
+  background: transparent;
+  children: [ "imagebox", "inputbar", "listview" ];
+}
+
+/* ── Imagebox ────────────────────────────── */
+imagebox {
+  background-image: url("~/.config/rofi/image.png");
+  background-size: 300px 625px;
+  width: 300px;
+  height: 625px;
+  padding: 0;
+  margin: 0;
+}
+
+/* ── Input & Prompt ──────────────────────── */
+inputbar {
+  orientation: horizontal;
+  spacing: 0;
+  padding: 0;
+  background-color: #292e36;
+  background: #292e36;
+  border-radius: 0 3px 0 0;
+  children: [ "prompt", "entry" ];
+}
+
+prompt {
+  enabled: false;
+  background-color: transparent;
+  background: transparent;
+  foreground: #61afef;
+  text-color: #61afef;
+  padding: 5px 10px;
+}
+
+entry {
+  padding: 8px;
+  expand: false;
+  font: "JetBrainsMono Nerd Font 12";
+  foreground: #fab387;
+  text-color: #fab387;
+  background-color: transparent;
+  background: transparent;
+  width: 400px;
+}
+
+/* ── Listview ────────────────────────────── */
+listview {
+  lines: 1;
+  background-color: rgba(46, 52, 64, 0.8);
+  background: rgba(46, 52, 64, 0.8);
+  border-radius: 0 0 3px 0;
+  padding: 5px;
+  spacing: 0;
+  scrollbar: false;
+  layout: vertical;
+  fixed-height: true;
+  dynamic: true;
+}
+
+/* ── Elements ────────────────────────────── */
+element {
+  padding: 8px;
+  spacing: 6px;
+  border-radius: 0;
+  background-color: transparent;
+  background: transparent;
+  orientation: horizontal;
+}
+
+element normal.normal {
+  background-color: transparent;
+  background: transparent;
+  foreground: #fab387;
+  text-color: #fab387;
+}
+
+element selected.normal {
+  background-color: #191919;
+  background: #191919;
+  foreground: #e5c07b;
+  text-color: #e5c07b;
+  border-radius: 3px;
+}
+
+element-icon {
+  size: 20px;
+  padding: 0;
+  margin: 0 10px 0 0;
+}
+
+element-text {
+  padding: 6px 8px;
+  spacing: 2px;
+  foreground: inherit;
+  text-color: inherit;
+}
+
+/* ── Additional tweaks ───────────────────── */
+button {
+  padding: 5px;
+}
+
+scrollbar {
+  handle-width: 0;
+  handle-color: transparent;
+  background-color: transparent;
+}

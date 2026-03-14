@@ -1,0 +1,19 @@
+[Default Applications]
+image/png=imv.desktop
+image/jpeg=imv.desktop
+image/webp=imv.desktop
+image/gif=imv.desktop
+inode/directory=thunar.desktop
+text/plain=code-oss.desktop
+text/x-python=code-oss.desktop
+text/markdown=code-oss.desktop
+application/json=code-oss.desktop
+application/pdf=org.pwmt.zathura-pdf-poppler.desktop
+x-scheme-handler/mailto=userapp-Thunderbird-G2UUK3.desktop
+message/rfc822=userapp-Thunderbird-G2UUK3.desktop
+x-scheme-handler/mid=userapp-Thunderbird-G2UUK3.desktop
+
+[Added Associations]
+application/pdf=org.pwmt.zathura-pdf-poppler.desktop;
+x-scheme-handler/mailto=userapp-Thunderbird-G2UUK3.desktop;
+x-scheme-handler/mid=userapp-Thunderbird-G2UUK3.desktop;

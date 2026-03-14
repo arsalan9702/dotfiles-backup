@@ -1,0 +1,61 @@
+/* ── Clean Minimal Rofi ── */
+
+* {
+  font: "JetBrainsMono Nerd Font 11";
+  background-color: #1e1e2e;
+  text-color: #cdd6f4;
+}
+
+/* Window */
+window {
+  width: 650px;
+  border: 2px;
+  border-radius: 8px;
+  border-color: #61afef;
+  padding: 10px;
+}
+
+/* Input bar */
+inputbar {
+  background-color: #292e36;
+  border-radius: 6px;
+  padding: 8px;
+  margin: 0px 0px 10px 0px;
+}
+
+prompt {
+  enabled: false;
+}
+
+entry {
+  expand: true;
+  text-color: #fab387;
+}
+
+/* List */
+listview {
+  lines: 8;
+  spacing: 6px;
+  scrollbar: false;
+}
+
+/* Elements */
+element {
+  padding: 8px;
+  border-radius: 6px;
+}
+
+element normal.normal {
+  background-color: transparent;
+}
+
+element selected.normal {
+  background-color: #313244;
+  text-color: #e5c07b;
+}
+
+/* Icons */
+element-icon {
+  size: 20px;
+  margin: 0px 10px 0px 0px;
+}

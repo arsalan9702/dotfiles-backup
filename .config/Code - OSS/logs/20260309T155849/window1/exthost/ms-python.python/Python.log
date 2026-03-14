@@ -1,0 +1,15 @@
+2026-03-09 15:58:54.032 [error] extension activation failed [Canceled (FileSystemError): Canceled
+	at Lr.e (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:116:18876)
+	at Object.copy (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:116:17367)
+	at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+	at async p (/home/arsalan/.vscode-oss/extensions/ms-python.python-2026.2.0-universal/out/client/extension.js:2:924405)
+	at async t.registerPythonStartup (/home/arsalan/.vscode-oss/extensions/ms-python.python-2026.2.0-universal/out/client/extension.js:2:925005)
+	at async /home/arsalan/.vscode-oss/extensions/ms-python.python-2026.2.0-universal/out/client/extension.js:2:480915
+	at async t.activateComponents (/home/arsalan/.vscode-oss/extensions/ms-python.python-2026.2.0-universal/out/client/extension.js:2:479674)
+	at async /home/arsalan/.vscode-oss/extensions/ms-python.python-2026.2.0-universal/out/client/extension.js:2:2734500
+	at async e (/home/arsalan/.vscode-oss/extensions/ms-python.python-2026.2.0-universal/out/client/extension.js:2:2733954)
+	at async mA.n (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:116:13398)
+	at async mA.m (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:116:13361)
+	at async mA.l (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:116:12817)] {
+  code: 'Unknown'
+}

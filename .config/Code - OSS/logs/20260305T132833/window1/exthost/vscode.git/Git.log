@@ -1,0 +1,61 @@
+2026-03-05 13:28:40.166 [info] [main] Log level: Info
+2026-03-05 13:28:40.166 [info] [main] Validating found git in: "git"
+2026-03-05 13:28:40.166 [info] [main] Using git "2.53.0" from "git"
+2026-03-05 13:28:40.166 [info] [Model][doInitialScan] Initial repository scan started
+2026-03-05 13:28:40.166 [info] > git rev-parse --show-toplevel [12ms]
+2026-03-05 13:28:40.169 [info] > git rev-parse --git-dir --git-common-dir --show-superproject-working-tree [5ms]
+2026-03-05 13:28:40.198 [info] [Model][openRepository] Opened repository (path): /home/arsalan/dionysus
+2026-03-05 13:28:40.198 [info] [Model][openRepository] Opened repository (real path): /home/arsalan/dionysus
+2026-03-05 13:28:40.198 [info] [Model][openRepository] Opened repository (kind): repository
+2026-03-05 13:28:40.219 [info] > git rev-parse --show-toplevel [6ms]
+2026-03-05 13:28:40.220 [info] > git config --get commit.template [12ms]
+2026-03-05 13:28:40.234 [info] > git rev-parse --show-toplevel [6ms]
+2026-03-05 13:28:40.235 [info] [Model][doInitialScan] Initial repository scan completed - repositories (1), closed repositories (0), parent repositories (0), unsafe repositories (0)
+2026-03-05 13:28:40.240 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) refs/heads/dionysus refs/remotes/dionysus [8ms]
+2026-03-05 13:28:40.247 [warning] [Git][revParse] Unable to read file: ENOENT: no such file or directory, open '/home/arsalan/dionysus/.git/refs/remotes/origin/dionysus'
+2026-03-05 13:28:40.249 [info] > git rev-parse refs/remotes/origin/dionysus [3ms]
+2026-03-05 13:28:40.273 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [10ms]
+2026-03-05 13:28:40.390 [info] > git status -z -uall [132ms]
+2026-03-05 13:28:40.434 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) refs/heads/dionysus refs/remotes/dionysus [9ms]
+2026-03-05 13:28:40.441 [info] > git config --get --local branch.dionysus.vscode-merge-base [2ms]
+2026-03-05 13:28:40.441 [warning] [Git][config] git config failed: Failed to execute git
+2026-03-05 13:28:40.446 [info] > git config --get commit.template [13ms]
+2026-03-05 13:28:40.453 [info] > git reflog dionysus --grep-reflog=branch: Created from *. [7ms]
+2026-03-05 13:28:40.461 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) refs/heads/dionysus refs/remotes/dionysus [10ms]
+2026-03-05 13:28:40.467 [warning] [Git][revParse] Unable to read file: ENOENT: no such file or directory, open '/home/arsalan/dionysus/.git/refs/remotes/origin/dionysus'
+2026-03-05 13:28:40.468 [info] > git symbolic-ref --short refs/remotes/origin/HEAD [8ms]
+2026-03-05 13:28:40.473 [info] > git rev-parse refs/remotes/origin/dionysus [6ms]
+2026-03-05 13:28:40.482 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) refs/heads/origin/dionysus refs/remotes/origin/dionysus [10ms]
+2026-03-05 13:28:40.488 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [7ms]
+2026-03-05 13:28:40.489 [info] > git config --add --local branch.dionysus.vscode-merge-base origin/dionysus [2ms]
+2026-03-05 13:28:40.499 [info] > git status -z -uall [22ms] (cancelled)
+2026-03-05 13:28:40.501 [info] > git config --get commit.template [2ms]
+2026-03-05 13:28:40.510 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) refs/heads/dionysus refs/remotes/dionysus [2ms]
+2026-03-05 13:28:40.515 [warning] [Git][revParse] Unable to read file: ENOENT: no such file or directory, open '/home/arsalan/dionysus/.git/refs/remotes/origin/dionysus'
+2026-03-05 13:28:40.516 [info] > git rev-parse refs/remotes/origin/dionysus [1ms]
+2026-03-05 13:28:40.529 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [3ms]
+2026-03-05 13:28:40.593 [info] > git status -z -uall [73ms]
+2026-03-05 13:28:40.611 [info] > git merge-base refs/heads/dionysus refs/remotes/origin/dionysus [7ms]
+2026-03-05 13:28:40.617 [info] > git merge-base refs/heads/dionysus refs/remotes/origin/dionysus [7ms]
+2026-03-05 13:28:40.623 [info] > git diff --raw --numstat --diff-filter=ADMR -z --find-renames=50% 1a5bdf4024693d462d6f6b0126095a2de39298ee...refs/remotes/origin/dionysus -- [7ms]
+2026-03-05 13:28:40.625 [info] > git diff --raw --numstat --diff-filter=ADMR -z --find-renames=50% 1a5bdf4024693d462d6f6b0126095a2de39298ee...refs/remotes/origin/dionysus -- [3ms]
+2026-03-05 13:28:40.733 [info] > git check-ignore -v -z --stdin [2ms]
+2026-03-05 13:28:44.169 [info] > git check-ignore -v -z --stdin [2ms]
+2026-03-05 13:28:45.851 [info] > git check-ignore -v -z --stdin [1ms]
+2026-03-05 13:28:49.822 [info] > git check-ignore -v -z --stdin [2ms]
+2026-03-05 13:28:51.593 [info] > git check-ignore -v -z --stdin [2ms]
+2026-03-05 13:28:51.625 [info] > git show --textconv :dotfiles/hypr/hyprland.conf [7ms]
+2026-03-05 13:28:51.626 [info] > git ls-files --stage -- dotfiles/hypr/hyprland.conf [2ms]
+2026-03-05 13:28:51.635 [info] > git cat-file -s 800eee930b2d2898edd36d8ccb18032bbef5d73c [3ms]
+2026-03-05 13:29:01.969 [info] > git blame --root --incremental 1a5bdf4024693d462d6f6b0126095a2de39298ee -- dotfiles/hypr/hyprland.conf [8ms]
+2026-03-05 13:29:17.453 [info] > git check-ignore -v -z --stdin [1ms]
+2026-03-05 13:29:17.466 [info] > git show --textconv :dotfiles/hypr/hyprpaper.conf [6ms]
+2026-03-05 13:29:17.467 [info] > git ls-files --stage -- dotfiles/hypr/hyprpaper.conf [2ms]
+2026-03-05 13:29:17.474 [info] > git cat-file -s 788532fe05e599e37ae7ad46a94f6afa04902243 [2ms]
+2026-03-05 13:29:18.574 [info] > git blame --root --incremental 1a5bdf4024693d462d6f6b0126095a2de39298ee -- dotfiles/hypr/hyprpaper.conf [3ms]
+2026-03-05 13:29:23.526 [info] > git check-ignore -v -z --stdin [2ms]
+2026-03-05 13:29:34.023 [info] > git check-ignore -v -z --stdin [2ms]
+2026-03-05 13:29:34.932 [info] > git check-ignore -v -z --stdin [2ms]
+2026-03-05 13:29:34.951 [info] > git show --textconv :dotfiles/hypr/shaders/screenshot_overlay.frag [8ms]
+2026-03-05 13:29:34.952 [info] > git ls-files --stage -- dotfiles/hypr/shaders/screenshot_overlay.frag [2ms]
+2026-03-05 13:29:34.961 [info] > git cat-file -s a86d7c10dd8e97da65f35dd1c5135732db8bcd7d [2ms]

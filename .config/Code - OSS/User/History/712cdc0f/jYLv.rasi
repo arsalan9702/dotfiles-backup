@@ -1,0 +1,71 @@
+/* ── shhheersh - Proper Layout ─────────── */
+
+* {
+  font: "JetBrainsMono Nerd Font 11";
+  text-color: #fab387;
+  background-color: transparent;
+}
+
+/* Window */
+window {
+  width: 900px;
+  location: 0;
+  border: 2px;
+  border-radius: 6px;
+  border-color: #61afef;
+}
+
+/* Layout root */
+mainbox {
+  orientation: horizontal;
+  children: [ imagebox, contentbox ];
+}
+
+/* Sidebar image */
+imagebox {
+  width: 300px;
+  background-image: url("~/.config/rofi/image.png");
+  background-repeat: no-repeat;
+}
+
+/* Right side container */
+contentbox {
+  orientation: vertical;
+  children: [ inputbar, listview ];
+  padding: 10px;
+}
+
+/* Top bar */
+inputbar {
+  children: [ prompt, entry ];
+  background-color: #292e36;
+  border-radius: 6px 6px 0px 0px;
+  padding: 8px;
+}
+
+prompt {
+  enabled: false;
+}
+
+entry {
+  expand: true;
+  text-color: #fab387;
+}
+
+/* App list */
+listview {
+  lines: 8;
+  background-color: #2e3440cc;
+  border-radius: 0px 0px 6px 6px;
+  padding: 8px;
+}
+
+element {
+  padding: 6px;
+}
+
+element selected.normal {
+  background-color: #191919;
+  text-color: #e5c07b;
+  border-radius: 4px;
+}

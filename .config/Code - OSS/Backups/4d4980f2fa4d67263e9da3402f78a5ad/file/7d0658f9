@@ -1,0 +1,403 @@
+file:///home/arsalan/Desktop/NLP/Exp3/manual_ngram_solving_with_markers.md {"mtime":1770783752828,"ctime":1770783752827,"size":11919,"etag":"3fislfm46ccf","orphaned":false,"typeId":""}
+# Manual Solving: Bigram and Trigram Probability Calculations
+## WITH SENTENCE BOUNDARY MARKERS <s> and </s>
+
+## Example Corpus
+Let's use this simple corpus for manual calculations:
+
+**Original Sentences:**
+```
+1. I drink coffee every morning.
+2. I drink tea every afternoon.
+3. I drink water every day.
+```
+
+**With Sentence Boundary Markers:**
+```
+<s> i drink coffee every morning </s>
+<s> i drink tea every afternoon </s>
+<s> i drink water every day </s>
+```
+
+**Combined Token Sequence:**
+```
+<s> i drink coffee every morning </s> <s> i drink tea every afternoon </s> <s> i drink water every day </s>
+```
+
+---
+
+## Step 1: Count Unigrams (Single Words)
+
+| Word      | Count |
+|-----------|-------|
+| <s>       | 3     |
+| </s>      | 3     |
+| i         | 3     |
+| drink     | 3     |
+| coffee    | 1     |
+| tea       | 1     |
+| water     | 1     |
+| every     | 3     |
+| morning   | 1     |
+| afternoon | 1     |
+| day       | 1     |
+
+**Total tokens = 21** (including boundary markers)
+**Vocabulary size (V) = 11 unique tokens** (including <s> and </s>)
+
+---
+
+## Step 2: Count Bigrams (Word Pairs)
+
+List all consecutive word pairs **including boundary markers**:
+
+| Bigram                | Count |
+|-----------------------|-------|
+| (<s>, i)              | 3     |
+| (i, drink)            | 3     |
+| (drink, coffee)       | 1     |
+| (drink, tea)          | 1     |
+| (drink, water)        | 1     |
+| (coffee, every)       | 1     |
+| (tea, every)          | 1     |
+| (water, every)        | 1     |
+| (every, morning)      | 1     |
+| (every, afternoon)    | 1     |
+| (every, day)          | 1     |
+| (morning, </s>)       | 1     |
+| (afternoon, </s>)     | 1     |
+| (day, </s>)           | 1     |
+
+**Total bigrams = 14**
+
+---
+
+## Step 3: Calculate Bigram Probabilities (Without Smoothing)
+
+**Formula:** P(w₂|w₁) = Count(w₁, w₂) / Count(w₁)
+
+### Important Examples with Boundary Markers:
+
+**P(i | <s>) = ?**
+- Count(<s>, i) = 3
+- Count(<s>) = 3
+- P(i | <s>) = 3/3 = **1.0000**
+- *This means "i" always starts sentences in our corpus*
+
+**P(drink | i) = ?**
+- Count(i, drink) = 3
+- Count(i) = 3
+- P(drink | i) = 3/3 = **1.0000**
+
+**P(coffee | drink) = ?**
+- Count(drink, coffee) = 1
+- Count(drink) = 3
+- P(coffee | drink) = 1/3 = **0.3333**
+
+**P(every | coffee) = ?**
+- Count(coffee, every) = 1
+- Count(coffee) = 1
+- P(every | coffee) = 1/1 = **1.0000**
+
+**P(morning | every) = ?**
+- Count(every, morning) = 1
+- Count(every) = 3
+- P(morning | every) = 1/3 = **0.3333**
+
+**P(</s> | morning) = ?**
+- Count(morning, </s>) = 1
+- Count(morning) = 1
+- P(</s> | morning) = 1/1 = **1.0000**
+- *This means "morning" always ends sentences (in this small corpus)*
+
+---
+
+## Step 4: Bigram Probability Table (Partial - Key Words)
+
+|           | <s>    | i      | drink  | coffee | every  | morning | </s>   |
+|-----------|--------|--------|--------|--------|--------|---------|--------|
+| <s>       | 0      | 1.0000 | 0      | 0      | 0      | 0       | 0      |
+| i         | 0      | 0      | 1.0000 | 0      | 0      | 0       | 0      |
+| drink     | 0      | 0      | 0      | 0.3333 | 0      | 0       | 0      |
+| coffee    | 0      | 0      | 0      | 0      | 1.0000 | 0       | 0      |
+| every     | 0      | 0      | 0      | 0      | 0      | 0.3333  | 0      |
+| morning   | 0      | 0      | 0      | 0      | 0      | 0       | 1.0000 |
+| </s>      | 0      | 0      | 0      | 0      | 0      | 0       | 0      |
+
+---
+
+## Step 5: Add-One Smoothing for Bigrams
+
+**Formula:** P_smooth(w₂|w₁) = [Count(w₁, w₂) + 1] / [Count(w₁) + V]
+
+Where V = 11 (vocabulary size including boundary markers)
+
+### Examples:
+
+**P_smooth(i | <s>) = ?**
+- Count(<s>, i) = 3
+- Count(<s>) = 3
+- V = 11
+- P_smooth(i | <s>) = (3 + 1) / (3 + 11) = 4/14 = **0.2857**
+
+**P_smooth(coffee | drink) = ?**
+- Count(drink, coffee) = 1
+- Count(drink) = 3
+- P_smooth(coffee | drink) = (1 + 1) / (3 + 11) = 2/14 = **0.1429**
+
+**P_smooth(morning | drink) = ?** (This bigram never occurred!)
+- Count(drink, morning) = 0
+- Count(drink) = 3
+- P_smooth(morning | drink) = (0 + 1) / (3 + 11) = 1/14 = **0.0714**
+
+**P_smooth(</s> | morning) = ?**
+- Count(morning, </s>) = 1
+- Count(morning) = 1
+- P_smooth(</s> | morning) = (1 + 1) / (1 + 11) = 2/12 = **0.1667**
+
+---
+
+## Step 6: Count Trigrams (3-Word Sequences)
+
+List all consecutive 3-word sequences **including boundary markers**:
+
+| Trigram                          | Count |
+|----------------------------------|-------|
+| (<s>, i, drink)                  | 3     |
+| (i, drink, coffee)               | 1     |
+| (drink, coffee, every)           | 1     |
+| (coffee, every, morning)         | 1     |
+| (every, morning, </s>)           | 1     |
+| (i, drink, tea)                  | 1     |
+| (drink, tea, every)              | 1     |
+| (tea, every, afternoon)          | 1     |
+| (every, afternoon, </s>)         | 1     |
+| (i, drink, water)                | 1     |
+| (drink, water, every)            | 1     |
+| (water, every, day)              | 1     |
+| (every, day, </s>)               | 1     |
+
+**Total trigrams = 13**
+
+---
+
+## Step 7: Calculate Trigram Probabilities (Without Smoothing)
+
+**Formula:** P(w₃|w₁,w₂) = Count(w₁, w₂, w₃) / Count(w₁, w₂)
+
+### Examples:
+
+**P(drink | <s>, i) = ?**
+- Wait! This should be P(i | <s>) as a bigram, then P(drink | <s>, i) as trigram
+- Count(<s>, i, drink) = 3
+- Count(<s>, i) = 3
+- P(drink | <s>, i) = 3/3 = **1.0000**
+
+**P(coffee | i, drink) = ?**| Trigram                          | Count |
+|----------------------------------|-------|
+| (<s>, i, drink)                  | 3     |
+| (i, drink, coffee)               | 1     |
+| (drink, coffee, every)           | 1     |
+| (coffee, every, morning)         | 1     |
+| (every, morning, </s>)           | 1     |
+| (i, drink, tea)                  | 1     |
+| (drink, tea, every)              | 1     |
+| (tea, every, afternoon)          | 1     |
+| (every, afternoon, </s>)         | 1     |
+| (i, drink, water)                | 1     |
+| (drink, water, every)            | 1     |
+| (water, every, day)              | 1     |
+| (every, day, </s>)               | 1     |
+- Count(i, drink, coffee) = 1
+- Count(i, drink) = 3
+- P(coffee | i, drink) = 1/3 = **0.3333**
+
+**P(every | drink, coffee) = ?**
+- Count(drink, coffee, every) = 1
+- Count(drink, coffee) = 1
+- P(every | drink, coffee) = 1/1 = **1.0000**
+
+**P(morning | coffee, every) = ?**
+- Count(coffee, every, morning) = 1
+- Count(coffee, every) = 1
+- P(morning | coffee, every) = 1/1 = **1.0000**
+
+**P(</s> | every, morning) = ?**
+- Count(every, morning, </s>) = 1
+- Count(every, morning) = 1
+- P(</s> | every, morning) = 1/1 = **1.0000**
+
+---
+
+## Step 8: Calculate Sentence Probability (Bigram Model)
+
+**Test Sentence 1:** "I drink coffee every morning"
+**With markers:** <s> i drink coffee every morning </s>
+
+**Formula:** 
+P(sentence) = P(i|<s>) × P(drink|i) × P(coffee|drink) × P(every|coffee) × P(morning|every) × P(</s>|morning)
+
+### Step-by-step calculation:
+
+1. **P(i | <s>)** = Count(<s>, i) / Count(<s>) = 3/3 = **1.0000**
+
+2. **P(drink | i)** = Count(i, drink) / Count(i) = 3/3 = **1.0000**
+
+3. **P(coffee | drink)** = Count(drink, coffee) / Count(drink) = 1/3 = **0.3333**
+
+4. **P(every | coffee)** = Count(coffee, every) / Count(coffee) = 1/1 = **1.0000**
+
+5. **P(morning | every)** = Count(every, morning) / Count(every) = 1/3 = **0.3333**
+
+6. **P(</s> | morning)** = Count(morning, </s>) / Count(morning) = 1/1 = **1.0000**
+
+**Total Probability:**
+```
+P(sentence) = 1.0000 × 1.0000 × 0.3333 × 1.0000 × 0.3333 × 1.0000
+            = 1.0 × 0.3333 × 0.3333
+            = 0.1111
+```
+
+**P(sentence) = 0.1111**
+
+### Alternative calculation with logarithms:
+```
+log P(sentence) = log(1.0) + log(1.0) + log(0.3333) + log(1.0) + log(0.3333) + log(1.0)
+                = 0 + 0 + (-0.477) + 0 + (-0.477) + 0
+                = -0.954
+```
+
+---
+
+**Test Sentence 2:** "I drink morning every coffee"
+**With markers:** <s> i drink morning every coffee </s>
+
+### Step-by-step calculation:
+
+1. **P(i | <s>)** = 3/3 = **1.0000**
+
+2. **P(drink | i)** = 3/3 = **1.0000**
+
+3. **P(morning | drink)** = Count(drink, morning) / Count(drink) = **0/3 = 0.0000**
+   - This bigram never occurred! The probability becomes zero.
+
+4. **P(every | morning)** = Count(morning, every) / Count(morning) = **0/1 = 0.0000**
+
+5. **P(coffee | every)** = Count(every, coffee) / Count(every) = **0/3 = 0.0000**
+
+6. **P(</s> | coffee)** = Count(coffee, </s>) / Count(coffee) = **0/1 = 0.0000**
+
+**Total Probability:**
+```
+P(sentence) = 1.0000 × 1.0000 × 0.0000 × ...
+            = 0.0000
+```
+
+**This sentence gets ZERO probability!**
+
+---
+
+## Step 9: With Add-One Smoothing (Bigram Model)
+
+**Test Sentence 2 (with smoothing):** "I drink morning every coffee"
+
+V = 11
+
+1. **P_smooth(i | <s>)** = (3 + 1) / (3 + 11) = 4/14 = **0.2857**
+
+2. **P_smooth(drink | i)** = (3 + 1) / (3 + 11) = 4/14 = **0.2857**
+
+3. **P_smooth(morning | drink)** = (0 + 1) / (3 + 11) = 1/14 = **0.0714**
+
+4. **P_smooth(every | morning)** = (0 + 1) / (1 + 11) = 1/12 = **0.0833**
+
+5. **P_smooth(coffee | every)** = (0 + 1) / (3 + 11) = 1/14 = **0.0714**
+
+6. **P_smooth(</s> | coffee)** = (0 + 1) / (1 + 11) = 1/12 = **0.0833**
+
+**Total Probability:**
+```
+P(sentence) = 0.2857 × 0.2857 × 0.0714 × 0.0833 × 0.0714 × 0.0833
+            = 0.0000016
+            = 1.6 × 10⁻⁶
+```
+
+**Now the sentence has a non-zero probability, though it's extremely small!**
+
+---
+
+## Step 10: Trigram Model Calculation
+
+**Test Sentence 1:** "I drink coffee every morning"
+**With markers:** <s> i drink coffee every morning </s>
+
+**Formula for Trigram:** 
+```
+P(sentence) = P(i|<s>) × P(drink|<s>,i) × P(coffee|i,drink) × 
+              P(every|drink,coffee) × P(morning|coffee,every) × P(</s>|every,morning)
+```
+
+### Step-by-step:
+
+1. **P(i | <s>)** = Count(<s>, i) / Count(<s>) = 3/3 = **1.0000**
+   - (This is a bigram probability as we need context)
+
+2. **P(drink | <s>, i)** = Count(<s>, i, drink) / Count(<s>, i) = 3/3 = **1.0000**
+
+3. **P(coffee | i, drink)** = Count(i, drink, coffee) / Count(i, drink) = 1/3 = **0.3333**
+
+4. **P(every | drink, coffee)** = Count(drink, coffee, every) / Count(drink, coffee) = 1/1 = **1.0000**
+
+5. **P(morning | coffee, every)** = Count(coffee, every, morning) / Count(coffee, every) = 1/1 = **1.0000**
+
+6. **P(</s> | every, morning)** = Count(every, morning, </s>) / Count(every, morning) = 1/1 = **1.0000**
+
+**Total Probability:**
+```
+P(sentence) = 1.0000 × 1.0000 × 0.3333 × 1.0000 × 1.0000 × 1.0000
+            = 0.3333
+```
+
+**Note:** The trigram model gives a HIGHER probability (0.3333) than the bigram model (0.1111) for this sentence because the trigrams match the training data perfectly!
+
+---
+
+## Summary Comparison
+
+| Model                          | Sentence 1 (Natural)              | Sentence 2 (Unnatural)            |
+|--------------------------------|-----------------------------------|-----------------------------------|
+| Bigram (no smoothing)          | **0.1111**                        | **0.0000** (ZERO!)                |
+| Bigram (add-one smoothing)     | **~0.0204** (slightly lower)      | **0.0000016** (very small)        |
+| Trigram (no smoothing)         | **0.3333** (highest!)             | **0.0000** (ZERO!)                |
+
+---
+
+## Key Insights
+
+1. **Boundary markers are crucial**: They help the model learn how sentences start (<s>) and end (</s>).
+
+2. **Sentence 1** ("I drink coffee every morning") has much higher probability because:
+   - All bigrams exist in the corpus
+   - All trigrams exist in the corpus
+   - The word order matches natural language patterns
+
+3. **Sentence 2** ("I drink morning every coffee") gets zero probability without smoothing because:
+   - "drink morning" never appears
+   - "morning every" never appears
+   - "every coffee" never appears
+   - "coffee </s>" never appears (coffee never ends a sentence)
+
+4. **Smoothing helps** but gives very low probabilities to unnatural sequences:
+   - Sentence 1 smoothed: ~0.02
+   - Sentence 2 smoothed: ~0.0000016
+   - Ratio: Sentence 1 is about **12,500 times more likely!**
+
+5. **Trigram models** capture more context:
+   - Can give better predictions when trained
+   - More sparse (more zero probabilities)
+   - In our example, trigram gives higher probability to Sentence 1 because the entire sequence appears in training
+
+6. **The </s> token** is especially important:
+   - It prevents the model from thinking sentences go on forever
+   - It captures which words commonly end sentences
+   - Without it, we can't properly calculate sentence probability

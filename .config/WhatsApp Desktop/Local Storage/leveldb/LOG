@@ -1,0 +1,6 @@
+2026/03/11-23:10:39.209 6eca5 Reusing MANIFEST /home/arsalan/.config/WhatsApp Desktop/Local Storage/leveldb/MANIFEST-000001
+2026/03/11-23:10:39.219 6eca5 Recovering log #58
+2026/03/11-23:10:39.219 6eca5 Reusing old log /home/arsalan/.config/WhatsApp Desktop/Local Storage/leveldb/000058.log 
+2026/03/11-23:12:40.002 6eca5 Level-0 table #62: started
+2026/03/11-23:12:40.032 6eca5 Level-0 table #62: 15517 bytes OK
+2026/03/11-23:12:40.035 6eca5 Delete type=0 #58

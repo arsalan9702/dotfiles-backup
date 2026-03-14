@@ -1,0 +1,12 @@
+2026-03-05 14:06:52.373 [info] Extension host with pid 94034 started
+2026-03-05 14:06:52.373 [info] Skipping acquiring lock for /home/arsalan/.config/Code - OSS/User/workspaceStorage/efc3d65d6e6f08b60c5439b754fd9208.
+2026-03-05 14:06:52.449 [info] ExtensionService#_doActivateExtension vscode.github-authentication, startup: false, activationEvent: 'onAuthenticationRequest:github'
+2026-03-05 14:06:52.506 [info] ExtensionService#_doActivateExtension vscode.emmet, startup: false, activationEvent: 'onLanguage'
+2026-03-05 14:06:52.606 [info] ExtensionService#_doActivateExtension vscode.git-base, startup: true, activationEvent: '*', root cause: vscode.git
+2026-03-05 14:06:52.649 [info] ExtensionService#_doActivateExtension vscode.git, startup: true, activationEvent: '*'
+2026-03-05 14:06:52.749 [info] ExtensionService#_doActivateExtension vscode.github, startup: true, activationEvent: '*'
+2026-03-05 14:06:52.934 [info] Eager extensions activated
+2026-03-05 14:06:53.105 [info] ExtensionService#_doActivateExtension vscode.debug-auto-launch, startup: false, activationEvent: 'onStartupFinished'
+2026-03-05 14:06:53.108 [info] ExtensionService#_doActivateExtension vscode.merge-conflict, startup: false, activationEvent: 'onStartupFinished'
+2026-03-05 14:10:32.061 [info] Extension host terminating: renderer closed the MessagePort
+2026-03-05 14:10:32.073 [info] Extension host with pid 94034 exiting with code 0

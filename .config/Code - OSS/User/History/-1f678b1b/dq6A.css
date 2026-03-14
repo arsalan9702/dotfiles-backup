@@ -1,0 +1,51 @@
+* {
+  font-family: JetbrainsMono Nerd Font;
+  font-size: 14px;
+  min-height: 30px;
+  padding-right: 6px;
+  padding-left: 6px;
+  padding-bottom: 2px;
+}
+
+#waybar {
+  background: transparent;
+  color: #c6d0f5;
+  margin: 4px 4px;
+}
+
+#workspaces {
+  border-radius: 6px;
+  margin: 6px;
+  background: #101010;
+  margin-left: 4px;
+}
+
+#workspaces button {
+  color: #babbf1;
+  border-radius: 6px;
+  padding: 0.6rem;
+}
+
+#workspaces button.active {
+  color: #99d1db;
+  border-radius: 6px;
+}
+
+#custom-music,
+#tray,
+#backlight,
+#clock,
+#battery,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#custom-lock,
+#custom-power,
+#custom-weather,
+#custom-uptime,
+#custom-docker {
+  background-color: #101010;
+  padding: 6px 14px;
+  margin: 6px 0;
+}

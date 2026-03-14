@@ -1,0 +1,24 @@
+2026-03-09 15:58:52.200 [info] Extension host with pid 127161 started
+2026-03-09 15:58:52.481 [info] ExtensionService#_doActivateExtension vscode.github-authentication, startup: false, activationEvent: 'onAuthenticationRequest:github'
+2026-03-09 15:58:52.536 [info] ExtensionService#_doActivateExtension vscode.emmet, startup: false, activationEvent: 'onLanguage'
+2026-03-09 15:58:52.576 [info] ExtensionService#_doActivateExtension ms-python.python, startup: false, activationEvent: 'onLanguage:python', root cause: ms-python.debugpy
+2026-03-09 15:58:53.018 [info] ExtensionService#_doActivateExtension ms-python.vscode-python-envs, startup: false, activationEvent: 'onLanguage:python'
+2026-03-09 15:58:53.094 [info] ExtensionService#_doActivateExtension ms-toolsai.jupyter, startup: false, activationEvent: 'onLanguage:python'
+2026-03-09 15:58:53.675 [info] ExtensionService#_doActivateExtension ms-toolsai.jupyter-renderers, startup: false, activationEvent: 'api', root cause: ms-toolsai.jupyter
+2026-03-09 15:58:53.712 [info] ExtensionService#_doActivateExtension vscode.git-base, startup: true, activationEvent: '*', root cause: vscode.git
+2026-03-09 15:58:53.753 [info] ExtensionService#_doActivateExtension vscode.git, startup: true, activationEvent: '*'
+2026-03-09 15:58:53.850 [info] ExtensionService#_doActivateExtension vscode.github, startup: true, activationEvent: '*'
+2026-03-09 15:58:53.991 [info] Extension host terminating: renderer closed the MessagePort
+2026-03-09 15:58:54.018 [error] TypeError: Cannot read properties of undefined (reading 'subscriptions')
+	at Object.Z [as deactivate] (/home/arsalan/.vscode-oss/extensions/ms-python.vscode-python-envs-1.20.1-universal/dist/extension.js:2:706516)
+	at pee.eb (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:120:11880)
+	at file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:120:10030
+	at Array.map (<anonymous>)
+	at pee.$ (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:120:10018)
+	at pee.terminate (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:120:10261)
+	at nR.terminate (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:122:914)
+	at zr (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:405:11144)
+	at MessagePortMain.<anonymous> (file:///usr/lib/code/out/vs/workbench/api/node/extensionHostProcess.js:405:7611)
+	at MessagePortMain.emit (node:events:519:28)
+	at MessagePortMain._internalPort.emit (node:electron/js2c/utility_init:2:2959)
+2026-03-09 15:58:54.032 [info] Extension host with pid 127161 exiting with code 0

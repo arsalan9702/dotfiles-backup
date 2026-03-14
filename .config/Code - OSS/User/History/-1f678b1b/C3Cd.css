@@ -1,0 +1,152 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   °˖* ૮(  • ᴗ ｡)っ🍸  pewdiepie/archdaemon/dionysh  shhheersh
+   Waybar CSS styling
+   vers. 1.0
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* === Base Waybar Styling ================================================= */
+
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+window#waybar {
+  background: rgba(40, 44, 52, 0.95);
+  color: #9cdef2;
+  border: 3px solid #61afef;
+  border-left: 3px solid #56b6c2;
+  border-right: 3px solid #56b6c2;
+  border-radius: 0;
+  transition-property: background-color;
+  transition-duration: 0.5s;
+}
+
+/* === All modules default styling ========================================= */
+
+#clock,
+#custom-power,
+#network,
+#custom-microphone,
+#custom-vpn,
+#custom-battery,
+#custom-volume,
+#custom-brightness,
+#custom-asus-profile,
+#custom-workspace-1,
+#custom-workspace-2,
+#custom-workspace-3,
+#custom-workspace-4 {
+  padding: 8px 12px;
+  margin: 4px 4px;
+  background-color: #292d35;
+  border: 2px solid #61afef;
+  border-radius: 4px;
+  color: #fab387;
+  font-weight: normal;
+}
+
+/* === Center modules (workspaces + ASUS) ================================== */
+
+#custom-workspace-1,
+#custom-workspace-2,
+#custom-workspace-3,
+#custom-workspace-4 {
+  padding: 8px 10px;
+  margin: 4px 2px;
+  min-width: 40px;
+  /* justify-content: center; */
+  /* text-align: center; */
+}
+
+#custom-asus-profile {
+  padding: 8px 16px;
+  margin: 4px 8px;
+  font-weight: bold;
+  color: #e5c07b;
+  border-color: #e5c07b;
+}
+
+/* === Individual module tweaks ============================================ */
+
+#clock {
+  font-weight: bold;
+  color: #fab387;
+}
+
+#custom-power {
+  color: #bf616a;
+}
+
+#network {
+  color: #56b6c2;
+}
+
+#network.disconnected {
+  color: #e06c75;
+}
+
+#custom-microphone {
+  color: #56b6c2;
+}
+
+#custom-microphone span {
+  color: inherit;
+}
+
+#custom-vpn {
+  font-weight: bold;
+}
+
+#custom-battery {
+  color: #56b6c2;
+}
+
+#custom-volume {
+  color: #56b6c2;
+}
+
+#custom-brightness {
+  color: #56b6c2;
+}
+
+/* === Hover effects ======================================================= */
+
+#clock:hover,
+#custom-power:hover,
+#network:hover,
+#custom-microphone:hover,
+#custom-vpn:hover,
+#custom-battery:hover,
+#custom-volume:hover,
+#custom-brightness:hover,
+#custom-asus-profile:hover,
+#custom-workspace-1:hover,
+#custom-workspace-2:hover,
+#custom-workspace-3:hover,
+#custom-workspace-4:hover {
+  background-color: #4c566a;
+  border-color: #56b6c2;
+  color: #56b6c2;
+  transition: all 0.2s ease-in-out;
+}
+
+/* === Tooltips ============================================================ */
+
+tooltip {
+  background-color: #3b4252;
+  border: 2px solid #56b6c2;
+  border-radius: 4px;
+  color: #56b6c2;
+  font-weight: bold;
+  padding: 8px;
+}
+
+tooltip label {
+  color: #78bec7;
+}

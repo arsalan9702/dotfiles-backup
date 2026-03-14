@@ -1,0 +1,20 @@
+2026-03-09 15:58:53.872 [info] Python-envs extension version: 1.20.1
+2026-03-09 15:58:53.872 [info] 
+=== Python Envs Configuration Levels ===
+2026-03-09 15:58:53.872 [info] {
+  "section": "Python Envs Configuration Levels",
+  "defaultEnvManager": {
+    "workspaceFolderValue": "undefined",
+    "workspaceValue": "undefined",
+    "globalValue": "undefined",
+    "defaultValue": "ms-python.python:venv"
+  },
+  "defaultPackageManager": {
+    "workspaceFolderValue": "undefined",
+    "workspaceValue": "undefined",
+    "globalValue": "undefined",
+    "defaultValue": "ms-python.python:pip"
+  }
+}
+2026-03-09 15:58:53.872 [info] [pet] Starting Python Locator /home/arsalan/.vscode-oss/extensions/ms-python.python-2026.2.0-universal/python-env-tools/bin/pet server
+2026-03-09 15:58:53.872 [error] [pet] Process error: A system error occurred (spawn /home/arsalan/.vscode-oss/extensions/ms-python.python-2026.2.0-universal/python-env-tools/bin/pet ENOENT)
